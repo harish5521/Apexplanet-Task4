@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Review Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f0f0;
+      color: #333;
+    }
+    header {
+      background-color: blueviolet;
+      color: #fff;
+      padding: 1rem;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      padding-left: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+    .hero {
+      padding: 2rem;
+      text-align: center;
+      background: #09cd4e;
+      color: white;
+    }
+    section {
+      display: none;
+      padding: 2rem;
+    }
+    .active {
+      display: block;
+    }
+    footer {
+      text-align: center;
+      background: #333;
+      color: white;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+    .book-card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .book-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .book-card h3 {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+    }
+    .book-card p {
+      margin: 0.5rem 0;
+    }
+    .rating {
+      color: #ffc107;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1>📚 Book Review Project</h1>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('books')">Books</a></li>
+        <li><a href="#" onclick="showPage('about')">About</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="active hero">
+      <h2>Welcome to Book Review Central 📖</h2>
+      <p>Explore honest reviews and ratings for popular books!</p>
+    </section>
+      
+    <section id="books">
+      <h2>Books</h2>
+      <select id="sort" onchange="sortBooks()">
+        <option value="title">Sort by Title</option>
+        <option value="rating">Sort by Rating</option>
+      </select>
+      <div class="book-grid" id="book-list"></div>
+      <button class="submit-btn" onclick="submitBooks()">Submit</button>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>Welcome to Book Review Central – your one-stop destination for honest, insightful, and community-driven book reviews!
+      At Book Review Central, we believe that books have the power to inspire, inform, and transform lives. Our mission is to create a vibrant platform where readers from all walks of life can come together to discover great books, share their thoughts, and connect over a shared love of reading.
+      Whether you're a fan of timeless classics, thrilling mysteries, heartwarming romances, or cutting-edge science fiction, you'll find something here for you.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact </h2>
+      <p>Name: Joseph</p>
+      <p>Email: Joseph5521@gmail.com</p>
+    </section>
+  </main>
+   
+  <footer>
+    <p>&copy; 2025 Book Review Project | Made with 📘</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll("main section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    const books = [
+      {
+        title: "The Midnight Library by Matt Haig",
+        rating: 3.98,
+        review: "A deeply emotional and thought-provoking book that explores regrets, choices, and the infinite possibilities of life. Matt Haig beautifully blends fiction with philosophy.",
+        img: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1602190253i/52578297.jpg"
+      },
+      {
+        title: "Atomic Habits: The life-changing million",
+        rating: 4.6,
+        review: "Practical, clear, and life-changing.This book teaches you how small changes lead to remarkable results.Highly recommend for anyone looking to improve themselves!.",
+        img: "https://m.media-amazon.com/images/I/81F90H7hnML._SY522_.jpg"
+      },
+      {
+        title: " The Alchemist by Paulo Coelho",
+        rating: 4.6,
+        review: "An inspiring and poetic journey of self-discovery. This book is full of wisdom and beautiful metaphors about following your dreams.",
+        img: "https://m.media-amazon.com/images/I/617lxveUjYL._SY522_.jpg"
+      },
+      {
+        title: "1984 by George Orwell",
+        rating: 4.5,
+        review: "A chilling dystopian novel that feels eerily relevant even today. Orwell’s vision of surveillance and control is terrifying and brilliant. Classic for a reason",
+        img: "https://m.media-amazon.com/images/I/91qK2DSAXSL._SY522_.jpg"
+      },
+    ];
+
+    function renderBooks(items) {
+      const list = document.getElementById('book-list');
+      list.innerHTML = '';
+      items.forEach(b => {
+        list.innerHTML += `
+          <div class="book-card">
+            <img src="${b.img}" alt="${b.title}" />
+            <h3>${b.title}</h3>
+            <p><strong>Rating:</strong> ⭐ ${b.rating}/5</p>
+            <p><strong>Review:</strong> ${b.review}</p>
+          </div>`;
+      });
+    }
+
+    function sortBooks() {
+      const type = document.getElementById('sort').value;
+      let sorted = [...books];
+      if (type === 'rating') {
+        sorted.sort((a, b) => b.rating - a.rating);
+      } else if (type === 'title') {
+        sorted.sort((a, b) => a.title.localeCompare(b.title));
+      }
+      renderBooks(sorted);
+    }
+
+    function submitBooks() {
+      alert("Thanks for exploring our book reviews!");
+    }
+
+    renderBooks(books);
+  </script>
+
+</body>
+</html>
